@@ -43,6 +43,11 @@ textarea{display:block;flex:1;min-height:0;width:100%;height:100%;resize:none;bo
 .controls{position:absolute;bottom:13px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;color:#d2bd8a}
 .ctrl{width:42px;height:38px;border:1px solid #8e713d;background:#211e19;color:#e1c783;border-radius:25px;font:24px/1 Georgia,serif;display:grid;place-items:center}
 .ctrl:disabled{opacity:.23}
+.nav-turn{position:absolute;bottom:12px;z-index:20;width:48px;height:44px;border:1px solid #b18a43;background:linear-gradient(145deg,#30271b,#151310);box-shadow:0 3px 9px #0007;color:#e7c77e;font-size:30px;border-radius:50%;touch-action:manipulation}
+.nav-prev{left:12px}
+.nav-next{right:12px}
+body:not(.opened) .nav-turn{display:none}
+.nav-turn:active{transform:scale(.94);background:#44351f}
 .ctrl.small{font:17px Arial}
 .ctrl input{display:none}
 .toast{position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:#201d18;color:#e7d4a6;border:1px solid #92723e;padding:9px 13px;border-radius:20px;font:11px Arial;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -64,13 +69,13 @@ textarea{display:block;flex:1;min-height:0;width:100%;height:100%;resize:none;bo
  <div class="book" id="book" aria-label="2027 diary">
   <div class="spread" id="spread"><section class="page left" id="left"></section><section class="page right" id="right"></section></div>
   <div class="cover" id="cover" role="button" tabindex="0" aria-label="Open book"><div class="cover-year">2027</div></div>
+  <button class="ctrl nav-turn nav-prev" id="prev" aria-label="Previous spread">‹</button>
+  <button class="ctrl nav-turn nav-next" id="next" aria-label="Next spread">›</button>
  </div>
  <div class="controls">
-  <button class="ctrl" id="prev" aria-label="Previous spread">‹</button>
   <button class="ctrl small" id="addPhotos" aria-label="Add photos" style="display:none">＋</button>
   <input id="photoPicker" type="file" accept="image/*" multiple>
   <button class="ctrl small" id="sound" aria-label="Toggle sound">♫</button>
-  <button class="ctrl" id="next" aria-label="Next spread">›</button>
  </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -156,7 +161,7 @@ function turn(dir){
 }
 function openBook(){
  if(opened||turning)return;
- opened=true;turning=true;clickSound();
+ opened=true;document.body.classList.add("opened");turning=true;clickSound();
  $("cover").classList.add("open");
  setTimeout(()=>{$("cover").style.display="none";turning=false;render()},2800);
 }
