@@ -1,231 +1,183 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#f8f5ee">
-<title>Dear 2027</title>
+<meta name="theme-color" content="#171411">
+<title>Dear 2027 | A year worth keeping</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
-:root{--paper:#f8f5ee;--ink:#292820;--muted:#8b877b;--gold:#ad9160;--line:#ded7c8;--white:#fffdf8}
-*{box-sizing:border-box}body{margin:0;background:#e8e2d7;color:var(--ink);font-family:'DM Sans',sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer}
-.app{max-width:980px;min-height:100vh;margin:auto;background:var(--paper);box-shadow:0 0 60px #453c2c20;overflow:hidden}
-.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #ded7c866;background:#f8f5eeeF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-.brand{font:italic 20px 'Playfair Display';letter-spacing:.3px}.top small{font-size:9px;letter-spacing:2px;color:var(--muted)}
-.iconbtn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:50%;width:34px;height:34px}
-.screen{display:none}.screen.active{display:block}
-.cover{min-height:calc(100vh - 58px);padding:54px 28px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;background:radial-gradient(ellipse at 50% 42%,#fffdf8 0%,#f8f5ee 58%,#eee7d9 100%)}
-.cover:before,.cover:after{content:"";position:absolute;inset:17px;border:1px solid #b49a6a66;pointer-events:none}.cover:after{inset:23px;border-color:#b49a6a33}
-.cover-kicker{font-size:9px;letter-spacing:4px;color:var(--gold);margin-bottom:36px}
-.cover h1{font:500 clamp(54px,12vw,96px)/.95 'Playfair Display';letter-spacing:-3px;margin:0;color:#292820}
-.cover h1 span{display:block;font-style:italic;font-size:.72em;color:#a68a5b;margin-top:13px;letter-spacing:0}
-.cover-rule{width:55px;height:1px;background:var(--gold);margin:32px auto 20px}
-.cover-sub{font:italic 18px 'Playfair Display';color:#777164}
-.cover-foot{position:absolute;bottom:48px;font-size:9px;letter-spacing:2.2px;color:#938b7c}
-.cover-btn{margin-top:40px;border:1px solid #a99165;background:#292820;color:#fffdf8;padding:14px 27px;letter-spacing:2px;font-size:10px}
-.intro{padding:42px 28px 60px;max-width:760px;margin:auto;min-height:calc(100vh - 58px)}
-.eyebrow{font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
-.intro h2{font:500 42px/1.1 'Playfair Display';margin:18px 0}
-.intro p{font:18px/1.8 'Playfair Display';color:#625e54}
-.intro .signature{font:italic 22px 'Playfair Display';margin-top:36px}
-.intro-actions{display:flex;gap:10px;margin-top:35px;flex-wrap:wrap}
-.primary,.secondary{padding:12px 18px;font-size:10px;letter-spacing:1.5px;border:1px solid #a99165}
-.primary{background:#292820;color:white}.secondary{background:transparent;color:#514b40}
-.months{padding:30px 20px 50px;max-width:850px;margin:auto}
-.months-head{text-align:center;margin:12px 0 26px}.months-head h2{font:42px 'Playfair Display';margin:10px 0 4px}
-.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-.month-card{min-height:126px;padding:17px 13px;text-align:left;border:1px solid #ded4c1;background:linear-gradient(145deg,#fffdf8,#f0eadf);position:relative;color:var(--ink);overflow:hidden}
-.month-card:after{content:"";position:absolute;width:76px;height:76px;border:1px solid #b69b6c44;border-radius:50%;right:-25px;bottom:-30px}
-.month-card .num{font:italic 13px 'Playfair Display';color:var(--gold)}
-.month-card strong{display:block;font:22px 'Playfair Display';margin-top:7px;font-weight:500}
-.month-card small{font-size:8px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
-.month-card .dot{position:absolute;right:13px;top:17px;color:#a48a5c}
-.spread-wrap{padding:18px 12px 36px;max-width:980px;margin:auto}
-.spread-top{display:flex;align-items:center;justify-content:space-between;margin:0 6px 15px}
-.back{border:0;background:none;color:#746e61;font-size:11px;letter-spacing:1px;padding:9px 0}
-.month-name{font:italic 30px 'Playfair Display';text-align:center}
-.spread-tools{display:flex;gap:7px;align-items:center}
-.tool{border:1px solid var(--line);background:#fffdf8;color:#5d584d;padding:9px 11px;font-size:9px;letter-spacing:.5px}
-.book{display:grid;grid-template-columns:1fr 1fr;gap:0;filter:drop-shadow(0 12px 22px #51452b18)}
-.page{min-height:590px;background:#fffdf8;position:relative;padding:34px 27px 27px;overflow:hidden;border:1px solid #e5dccb}
-.page.left{border-right:0;background:linear-gradient(90deg,#fffdf8,#fbf8f0)}
-.page.right{border-left:1px solid #e7dfd0;background:linear-gradient(90deg,#f7f2e8,#fffdf8)}
-.page:before{content:"";position:absolute;inset:12px;border:1px solid #b49a6a38;pointer-events:none}
-.page-deco{position:absolute;right:24px;top:23px;color:#b59a6b;font:italic 23px 'Playfair Display';opacity:.7}
-.page-number{position:absolute;bottom:19px;left:0;right:0;text-align:center;font:italic 11px 'Playfair Display';color:#aaa18f}
-.page-kicker{font-size:8px;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase}
-.page h3{font:500 34px 'Playfair Display';margin:11px 0 4px}
-.page-sub{font:italic 13px 'Playfair Display';color:#9b927f;margin-bottom:20px}
-.entry{width:100%;height:390px;resize:vertical;border:0;outline:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#ded8cc 32px);font:15px/32px 'Playfair Display';color:#484438;padding:0 3px}
-.entry::placeholder{color:#b5ad9e;font-style:italic}
-.entry-meta{font-size:9px;color:#a49b8b;margin-top:12px;letter-spacing:.5px}
-.collage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.collage-head h3{font-size:30px;margin-top:8px}
-.photo-count{font-size:9px;color:#8e8778;margin-top:5px}
-.collage-actions{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
-.smallbtn{border:1px solid #d8cebb;background:#fffdf8;color:#655d4e;padding:9px 10px;font-size:9px;letter-spacing:.5px}
-.layout-select{border:1px solid #d8cebb;background:#fffdf8;color:#655d4e;padding:8px 7px;font-size:9px;max-width:115px}
-.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start;max-height:410px;overflow:auto;padding:3px}
-.photo-grid.grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.photo-grid.film{grid-template-columns:1fr;gap:9px}
-.photo-grid.scatter{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.photo{position:relative;background:#eee7da;padding:6px 6px 22px;box-shadow:0 3px 10px #55452b18;transform:rotate(var(--tilt,0deg));}
-.photo img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#e8e0d2}
-.photo-grid.grid3 .photo{padding:3px 3px 13px}.photo-grid.grid3 .photo img{aspect-ratio:1/1}
-.photo-grid.film .photo{display:flex;gap:10px;align-items:center;padding:6px}.photo-grid.film .photo img{width:100px;aspect-ratio:4/3}
-.photo input{position:absolute;bottom:3px;left:6px;width:calc(100% - 12px);border:0;background:transparent;text-align:center;font:italic 10px 'Playfair Display';color:#766c5b;outline:0}
-.remove{position:absolute;right:4px;top:4px;border:0;border-radius:50%;background:#292820d9;color:white;width:22px;height:22px;font-size:13px;line-height:20px}
-.empty{min-height:255px;border:1px dashed #cfc3ad;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#928875}
-.empty .camera{font:38px 'Playfair Display';color:#b29a70;margin-bottom:12px}
-.empty strong{font:italic 18px 'Playfair Display';font-weight:400}
-.empty span{font-size:9px;line-height:1.7;margin-top:8px;max-width:160px}
-.save-note{text-align:center;font-size:9px;color:#9a917f;margin:15px 0}
-.bottom-nav{display:flex;justify-content:space-between;align-items:center;margin:17px 5px}
-.navbtn{border:1px solid #d6cbb8;background:#fffdf8;padding:11px 15px;color:#5c5548;font-size:9px;letter-spacing:1px}
-.navbtn:disabled{opacity:.3}
-.palette-0{--accent:#a98b5c}.palette-1{--accent:#b77f87}.palette-2{--accent:#7f947c}.palette-3{--accent:#b58c70}.palette-4{--accent:#c49a62}.palette-5{--accent:#7592a4}.palette-6{--accent:#9583a5}.palette-7{--accent:#7c987f}.palette-8{--accent:#ad896c}.palette-9{--accent:#b17d58}.palette-10{--accent:#77839c}.palette-11{--accent:#b08d55}
-.palette-1 .page:before{border-color:#bd899044}.palette-2 .page:before,.palette-7 .page:before{border-color:#849b8044}.palette-5 .page:before,.palette-10 .page:before{border-color:#8297aa55}
-.final-page{padding:50px 30px;text-align:center;max-width:760px;margin:auto;min-height:calc(100vh - 58px)}
-.final-page h2{font:italic 42px 'Playfair Display'}
-.final-page textarea{width:100%;min-height:330px;border:1px solid var(--line);background:#fffdf8;padding:20px;font:17px/1.8 'Playfair Display';outline:none;color:var(--ink)}
-.footer-credit{font-size:9px;letter-spacing:1.5px;color:#aaa08d;margin-top:30px}
-.modal{position:fixed;inset:0;background:#211f1bd9;z-index:10;display:none;align-items:center;justify-content:center;padding:20px}
-.modal.show{display:flex}.modalbox{background:var(--paper);padding:24px;max-width:390px;width:100%;text-align:center}
-.modalbox h3{font:28px 'Playfair Display';margin:5px}.modalbox p{font-size:12px;line-height:1.6;color:#777}
-@media(max-width:650px){.month-grid{grid-template-columns:repeat(2,1fr)}.book{grid-template-columns:1fr;gap:12px}.page{min-height:480px;border:1px solid #e5dccb!important;padding:30px 24px}.page.left{min-height:520px}.entry{height:340px}.page.right{min-height:490px}.photo-grid{max-height:370px}.spread-wrap{padding:14px 10px 30px}.month-name{font-size:26px}.spread-top{margin-bottom:8px}.tool{padding:8px}.collage-head h3{font-size:27px}}
-@media(min-width:651px){.book{perspective:1200px}.page.left{border-radius:4px 0 0 4px}.page.right{border-radius:0 4px 4px 0}}
+:root{--ink:#28231d;--gold:#b18a43;--gold2:#e1c783;--paper:#f2e8cf;--paper2:#e8d9b7;--muted:#75684f;--shadow:rgba(0,0,0,.42)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 42%,#3a3329 0,#191714 58%,#090909 100%);color:var(--ink);touch-action:pan-y}
+button,input,textarea{font:inherit}.stage{height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px 12px 62px;position:relative;perspective:1800px}
+.book{position:relative;width:min(94vw,760px);height:min(76dvh,680px);min-height:430px;transform-style:preserve-3d;filter:drop-shadow(0 25px 25px #0009)}
+.spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;transform-style:preserve-3d}
+.page{position:relative;min-width:0;overflow:hidden;background:linear-gradient(100deg,#e8d9b7,#f5edda 16%,#f2e8cf 75%,#e6d5af);padding:clamp(17px,3.2vw,34px);box-shadow:inset 0 0 22px #8e70421c,inset 0 0 2px #7a5a2b;border:1px solid #d0bd92}
+.page.left{border-radius:7px 2px 2px 7px;background:linear-gradient(90deg,#d9c79f,#f2e8cf 12%,#f5eddc 100%);box-shadow:inset -13px 0 18px -18px #33220e}
+.page.right{border-radius:2px 7px 7px 2px;background:linear-gradient(270deg,#d9c79f,#f2e8cf 12%,#f5eddc 100%);box-shadow:inset 13px 0 18px -18px #33220e}
+.page:after{content:"";position:absolute;inset:10px;border:1px solid #b79a6240;pointer-events:none}
+.spread.turn{z-index:5;transform-origin:left center;animation:flip .78s cubic-bezier(.2,.72,.18,1) forwards}
+.spread.backturn{transform-origin:right center;animation:flipback .78s cubic-bezier(.2,.72,.18,1) forwards}
+@keyframes flip{0%{transform:rotateY(0);filter:brightness(1)}45%{filter:brightness(.78)}100%{transform:rotateY(-180deg);filter:brightness(1)}}
+@keyframes flipback{0%{transform:rotateY(0)}45%{filter:brightness(.8)}100%{transform:rotateY(180deg)}}
+.cover{position:absolute;inset:-5px;z-index:10;border-radius:9px;background:linear-gradient(115deg,#080909,#20201e 28%,#101111 58%,#050606);box-shadow:inset 0 0 0 2px #5a4728,inset 0 0 0 7px #171715,inset 0 0 0 8px #b18a43,0 18px 32px #000b;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .7s}
+.cover:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(8deg,transparent 0 3px,#ffffff08 4px,transparent 5px 8px),radial-gradient(ellipse at 25% 20%,#fff1 0,transparent 45%);opacity:.7}
+.cover:after{content:"";position:absolute;inset:18px;border:1px solid #b18a43;border-radius:4px;box-shadow:inset 0 0 0 3px #111, inset 0 0 0 4px #8d6b34}
+.cover.open{transform:rotateY(-112deg) translateX(-10%);opacity:0;pointer-events:none}
+.cover-inner{z-index:1;text-align:center;color:#d8b86c;padding:35px;max-width:90%}
+.cover-kicker{font:10px Arial;letter-spacing:5px;text-transform:uppercase;color:#bca36f}
+.cover h1{font-size:clamp(35px,8vw,68px);font-weight:normal;letter-spacing:3px;margin:23px 0 8px;text-shadow:0 2px 5px #000}
+.cover-rule{width:92px;height:1px;background:linear-gradient(90deg,transparent,#d7b45e,transparent);margin:22px auto}
+.cover-sub{font:11px Arial;letter-spacing:3px;text-transform:uppercase;color:#d8c69a}
+.cover-tap{font:10px Arial;letter-spacing:2px;color:#9c885b;margin-top:48px}
+.cover-seal{font-size:25px;margin-top:25px;color:#d4b66d}
+h2{font-size:clamp(25px,5vw,42px);font-weight:normal;line-height:1.05;margin:10px 0 18px;color:#4a3820}
+h3{font-size:clamp(19px,3vw,25px);font-weight:normal;color:#6a512a;margin:4px 0 14px}
+p{font-size:clamp(13px,1.8vw,16px);line-height:1.65;color:#574c3b}
+.smallcaps{font:10px Arial;letter-spacing:2.5px;text-transform:uppercase;color:#9a7941}
+.page-no{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:10px Arial;letter-spacing:2px;color:#a18c62}
+.goldline{height:1px;background:linear-gradient(90deg,transparent,#b08b4b,transparent);margin:18px 0}
+.quote{font-style:italic;font-size:clamp(17px,2.5vw,24px);line-height:1.5;color:#5b4527}
+.center{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:100%;position:relative;z-index:1}
+.big-year{font-size:clamp(74px,16vw,145px);line-height:.78;color:#9d7838;text-shadow:1px 1px #fff8,2px 3px #80612e;letter-spacing:-7px}
+.my-word{font-size:clamp(25px,5vw,43px);font-style:italic;color:#66502e;margin:8px 0}
+.month-head{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid #b99a62;padding-bottom:10px;margin-bottom:14px}
+.month-head .month{font-size:clamp(28px,5vw,42px);color:#71552c}
+.month-head .year{font:11px Arial;letter-spacing:2px;color:#a18450}
+.write-label{font:10px Arial;letter-spacing:2px;text-transform:uppercase;color:#967849;margin:13px 0 6px}
+textarea{width:100%;height:clamp(150px,31vh,280px);resize:none;border:0;outline:0;background:repeating-linear-gradient(to bottom,transparent 0 27px,#b8a57e66 28px,#b8a57e66 29px);color:#44392a;font:15px/29px Georgia,serif;padding:0 5px;position:relative;z-index:1}
+.photo-tools{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0;position:relative;z-index:2}
+.tool{border:1px solid #b99b62;background:#f7efd9;color:#72552a;border-radius:20px;padding:6px 10px;font:10px Arial;letter-spacing:.5px}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;align-content:start;max-height:55%;overflow:auto;position:relative;z-index:1}
+.photo{position:relative;background:#fff9e9;padding:6px 6px 18px;box-shadow:0 3px 8px #5d49252c;transform:rotate(var(--r));min-height:78px}
+.photo img{width:100%;height:clamp(72px,13vh,120px);object-fit:cover;display:block}
+.photo small{position:absolute;bottom:3px;left:0;right:0;text-align:center;color:#87734d;font:9px Arial}
+.photo button{position:absolute;right:3px;top:3px;border:0;border-radius:50%;background:#211d18b8;color:white;width:20px;height:20px}
+.locked{filter:grayscale(.6);opacity:.82}
+.lock-card{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}
+.lock-icon{font-size:42px;color:#a4834a;margin-bottom:14px}
+.lock-card p{max-width:230px}
+.end-year{font-size:clamp(58px,12vw,112px);color:#9c7637;line-height:.9}
+.footer-credit{font:9px Arial;letter-spacing:1.5px;color:#a28a5b;margin-top:25px}
+.controls{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;color:#d2bd8a;font:11px Arial;letter-spacing:1px}
+.ctrl{border:1px solid #8e713d;background:#211e19;color:#e1c783;border-radius:30px;padding:9px 14px}
+.ctrl:disabled{opacity:.25}.hint{font:10px Arial;color:#9b8a69}
+.status{position:absolute;top:12px;left:0;right:0;text-align:center;color:#a89369;font:9px Arial;letter-spacing:2px;text-transform:uppercase}
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#201d18;color:#e7d4a6;border:1px solid #92723e;padding:10px 15px;border-radius:20px;font:12px Arial;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}
+@media(max-width:560px){.stage{padding:34px 8px 65px}.book{width:96vw;height:min(70dvh,610px);min-height:400px}.page{padding:17px 14px}.page:after{inset:6px}.photo-grid{gap:5px}.photo{padding:4px 4px 16px}.photo img{height:75px}textarea{height:clamp(130px,28vh,220px)}}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="top"><button class="iconbtn" id="homeBtn" aria-label="Home">⌂</button><div class="brand">Dear 2027</div><small>A YEAR TO REMEMBER</small></header>
-
-<section id="cover" class="screen active">
- <div class="cover">
-  <div class="cover-kicker">A PERSONAL JOURNAL · 2027</div>
-  <h1>Dear<span>2027</span></h1>
-  <div class="cover-rule"></div>
-  <div class="cover-sub">A little place for everything that matters.</div>
-  <button class="cover-btn" onclick="showScreen('welcome')">OPEN YOUR DIARY&nbsp; ↗</button>
-  <div class="cover-foot">TWELVE MONTHS · COUNTLESS MEMORIES</div>
- </div>
-</section>
-
-<section id="welcome" class="screen">
- <div class="intro">
-  <div class="eyebrow">A NOTE BEFORE YOU BEGIN</div>
-  <h2>Dear future me,</h2>
-  <p>Some days will feel ordinary. Some will become memories before you even realise it. This little book is here to keep them all.</p>
-  <p>Write without worrying about perfect words. Save the photographs you never want to forget. Let each month become a page of your own story.</p>
-  <p>When the year ends, come back here. You might be surprised by how much has changed, and by how much of you stayed the same.</p>
-  <div class="signature">With love,<br>the you who is beginning.</div>
-  <div class="intro-actions"><button class="primary" onclick="showScreen('months')">BEGIN THE YEAR</button><button class="secondary" onclick="showScreen('months')">EXPLORE MONTHS</button></div>
- </div>
-</section>
-
-<section id="months" class="screen">
- <div class="months">
-  <div class="months-head"><div class="eyebrow">YOUR STORY, IN TWELVE CHAPTERS</div><h2>The yearbook</h2><div class="page-sub">Choose a month to open its pages</div></div>
-  <div class="month-grid" id="monthGrid"></div>
- </div>
-</section>
-
-<section id="spread" class="screen">
- <div class="spread-wrap">
-  <div class="spread-top"><button class="back" onclick="showScreen('months')">← ALL MONTHS</button><div class="month-name" id="spreadTitle">January</div><div class="spread-tools"><button class="tool" onclick="exportJournal()">BACK UP</button></div></div>
-  <div class="book" id="book">
-   <article class="page left" id="leftPage">
-    <div class="page-deco" id="decoLeft">✧</div>
-    <div class="page-kicker" id="monthKicker">CHAPTER 01</div>
-    <h3 id="leftMonth">January</h3>
-    <div class="page-sub" id="monthQuote">The beginning of something.</div>
-    <textarea class="entry" id="journalEntry" placeholder="Let the words find their way here..."></textarea>
-    <div class="entry-meta">A PAGE FOR THE THINGS WORTH REMEMBERING</div>
-    <div class="page-number" id="leftNumber">01</div>
-   </article>
-   <article class="page right" id="rightPage">
-    <div class="page-deco" id="decoRight">❧</div>
-    <div class="page-kicker">THE LITTLE THINGS I WANT TO KEEP</div>
-    <div class="collage-head"><div><h3>In pictures</h3><div class="photo-count" id="photoCount">No photographs yet</div></div></div>
-    <div class="collage-actions">
-      <button class="smallbtn" onclick="document.getElementById('photoInput').click()">＋ ADD PHOTOS</button>
-      <select class="layout-select" id="layoutSelect" onchange="changeLayout(this.value)">
-       <option value="polaroid">Polaroid</option><option value="grid3">Photo grid</option><option value="film">Film strip</option><option value="scatter">Scrapbook</option>
-      </select>
-      <input id="photoInput" type="file" accept="image/*" multiple hidden onchange="addPhotos(event)">
-    </div>
-    <div id="photoArea"></div>
-    <div class="page-number" id="rightNumber">02</div>
-   </article>
-  </div>
-  <div class="save-note" id="saveNote">Your pages save on this device as you write.</div>
-  <div class="bottom-nav"><button class="navbtn" id="prevBtn" onclick="moveMonth(-1)">← PREVIOUS</button><button class="navbtn" id="nextBtn" onclick="moveMonth(1)">NEXT MONTH →</button></div>
- </div>
-</section>
-
-<section id="closing" class="screen">
- <div class="final-page">
-  <div class="eyebrow">WHEN THE YEAR HAS TURNED</div>
-  <h2>Dear 2028,</h2>
-  <p class="page-sub">A note from the person who lived 2027.</p>
-  <textarea id="closingText" placeholder="Before I step into another year, here's what I want to remember..."></textarea>
-  <div class="intro-actions" style="justify-content:center"><button class="primary" onclick="showScreen('months')">REVISIT MY YEAR</button><button class="secondary" onclick="exportJournal()">EXPORT MY DIARY</button></div>
-  <div class="footer-credit">A LITTLE JOURNAL, MADE WITH CARE · AMEEN</div>
- </div>
-</section>
+<div class="stage">
+<div class="status" id="status">A year worth keeping · 2027</div>
+<div class="book" id="book" aria-label="Dear 2027 diary">
+<div class="spread" id="spread">
+<section class="page left" id="left"></section><section class="page right" id="right"></section>
 </div>
-<div class="modal" id="modal"><div class="modalbox"><h3>Keep your memories safe</h3><p>Your diary is stored in this app on this device. Export a backup regularly to keep your writing and photographs safe if you change phones or reinstall the app.</p><button class="primary" onclick="document.getElementById('modal').classList.remove('show')">I UNDERSTAND</button></div></div>
+<div class="cover" id="cover" role="button" tabindex="0" aria-label="Open diary">
+<div class="cover-inner"><div class="cover-kicker">A private little universe</div><div class="cover-rule"></div><h1>DEAR<br>2027</h1><div class="cover-rule"></div><div class="cover-sub">A year worth keeping</div><div class="cover-seal">✦</div><div class="cover-tap">SWIPE OR TAP TO OPEN</div></div>
+</div>
+</div>
+<div class="controls">
+<button class="ctrl" id="prev" aria-label="Previous page">‹</button>
+<span class="hint" id="counter">THE FIRST PAGE</span>
+<button class="ctrl" id="sound" aria-label="Toggle page sounds">♫ ON</button>
+<button class="ctrl" id="next" aria-label="Next page">›</button>
+</div>
+</div>
+<div class="toast" id="toast"></div>
 <script>
 const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
-const quotes=["A fresh page, a gentle beginning.","A little more warmth in the world.","Make room for new beginnings.","Let the good things grow.","Chase the light.","Find beauty in the in-between.","A chapter full of possibility.","Collect moments, not perfection.","A season of becoming.","Notice how far you've come.","Keep the quiet little joys.","Every ending holds a beginning."];
-const deco=["✧","❀","❧","✿","☼","☂","✧","❋","❧","❦","☾","✶"];
-let current=0, db=loadDB();
-function loadDB(){try{return JSON.parse(localStorage.getItem("dear2027")||"{}")}catch(e){return {}}}
-function save(){try{localStorage.setItem("dear2027",JSON.stringify(db));document.getElementById("saveNote").textContent="Saved on this device · just now"}catch(e){document.getElementById("saveNote").textContent="Storage is full. Export a backup and remove some large photos."}}
-function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);if(id==="months")renderMonths()}
-function renderMonths(){document.getElementById("monthGrid").innerHTML=months.map((m,i)=>`<button class="month-card palette-${i}" onclick="openMonth(${i})"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="dot">${deco[i]}</span><strong>${m}</strong><small>${(db[i]?.text||"").trim()?"YOUR WORDS ARE HERE":(db[i]?.photos?.length||0)+" PHOTOGRAPHS"}</small></button>`).join("")}
-function openMonth(i){current=i;showScreen("spread");renderSpread()}
-function monthData(){if(!db[current])db[current]={text:"",photos:[],layout:"polaroid"};return db[current]}
-function renderSpread(){
- const d=monthData(),m=months[current],n=String(current+1).padStart(2,"0");
- document.getElementById("spreadTitle").textContent=m;document.getElementById("leftMonth").textContent=m;
- document.getElementById("monthKicker").textContent="CHAPTER "+n+" · 2027";
- document.getElementById("monthQuote").textContent=quotes[current];
- document.getElementById("decoLeft").textContent=deco[current];document.getElementById("decoRight").textContent=deco[(current+3)%12];
- document.getElementById("leftNumber").textContent=n+" · 01";document.getElementById("rightNumber").textContent=n+" · 02";
- document.getElementById("leftPage").className="page left palette-"+current;document.getElementById("rightPage").className="page right palette-"+current;
- const entry=document.getElementById("journalEntry");entry.value=d.text||"";
- document.getElementById("layoutSelect").value=d.layout||"polaroid";renderPhotos();
- document.getElementById("prevBtn").disabled=current===0;document.getElementById("nextBtn").textContent=current===11?"YEAR REVIEW →":"NEXT MONTH →";
+const short=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+const pages=[
+{kind:"quote",tag:"A NOTE BEFORE THE YEAR BEGINS",title:"Begin gently.",quote:"You do not have to have the whole year figured out. You only have to begin.",body:"Leave room for surprise. Let small wins count. Let the lessons stay, but do not let yesterday decide what tomorrow can become."},
+{kind:"quote",tag:"A LITTLE REMINDER",title:"Make it yours.",quote:"Collect moments, not perfect days.",body:"Try the thing. Meet the people. Take the picture. Write down the ordinary details. One day, those ordinary details may become your favourite memories."},
+{kind:"quote",tag:"A PROMISE TO YOURSELF",title:"Keep showing up.",quote:"Progress can be quiet and still be real.",body:"Be patient with the plans that take time. Celebrate the courage it takes to try again. Give this year a little kindness, and give yourself some too."},
+{kind:"title"},
+...months.map((m,i)=>({kind:"month",month:i})),
+{kind:"end",title:"2028…",subtitle:"HERE I COME."},
+{kind:"final",title:"Happy New Year"}
+];
+let index=0,opened=false,soundOn=true,turning=false;
+const $=id=>document.getElementById(id);
+const storageKey="dear2027-book-v2";
+let saved={notes:{},photos:{}};
+try{saved=Object.assign(saved,JSON.parse(localStorage.getItem(storageKey)||"{}"));saved.notes ||= {};saved.photos ||= {}}catch(e){}
+function persist(){localStorage.setItem(storageKey,JSON.stringify(saved))}
+function dateNow(){return new Date()}
+function monthState(i){
+ const now=dateNow(), start=new Date(2027,i,1), end=new Date(2027,i+1,0);
+ const graceEnd=new Date(2027,i+1,6,23,59,59,999);
+ if(now<start)return "future";
+ if(now<=graceEnd)return "open";
+ return "closed";
 }
-document.getElementById("journalEntry").addEventListener("input",e=>{monthData().text=e.target.value;save()});
-document.getElementById("closingText").value=db.closing||"";
-document.getElementById("closingText").addEventListener("input",e=>{db.closing=e.target.value;save()});
-function moveMonth(dir){if(current===11&&dir===1){showScreen("closing");return}current=Math.max(0,Math.min(11,current+dir));renderSpread()}
-function changeLayout(v){monthData().layout=v;save();renderPhotos()}
-function addPhotos(event){
- const files=[...event.target.files];if(!files.length)return;
- let pending=files.length,done=0;
- files.forEach(file=>{const reader=new FileReader();reader.onload=e=>{monthData().photos.push({src:e.target.result,caption:""});done++;if(done===pending){save();renderPhotos()}};reader.readAsDataURL(file)});
- event.target.value="";
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2100)}
+let audioCtx;
+function clickSound(){
+ if(!soundOn)return;
+ try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();
+ const t=audioCtx.currentTime,buffer=audioCtx.createBuffer(1,Math.floor(audioCtx.sampleRate*.11),audioCtx.sampleRate),d=buffer.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2)*.16;
+ const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();src.buffer=buffer;filter.type="lowpass";filter.frequency.value=900;gain.gain.value=.24;src.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);src.start(t);
+ const osc=audioCtx.createOscillator(),g=audioCtx.createGain();osc.type="sine";osc.frequency.setValueAtTime(520,t);osc.frequency.exponentialRampToValueAtTime(260,t+.08);g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);osc.connect(g);g.connect(audioCtx.destination);osc.start(t);osc.stop(t+.13);
+ }catch(e){}
 }
-function removePhoto(i){monthData().photos.splice(i,1);save();renderPhotos()}
-function captionPhoto(i,v){monthData().photos[i].caption=v;save()}
-function renderPhotos(){
- const d=monthData(),photos=d.photos||[],area=document.getElementById("photoArea");
- document.getElementById("photoCount").textContent=photos.length?photos.length+" photograph"+(photos.length===1?"":"s")+" collected":"No photographs yet";
- if(!photos.length){area.innerHTML='<div class="empty"><div class="camera">⌑</div><strong>Your memories go here.</strong><span>Add photographs from this month. Choose a layout to give them their own little home.</span></div>';return}
- area.innerHTML='<div class="photo-grid '+(d.layout||"polaroid")+'">'+photos.map((p,i)=>`<div class="photo" style="--tilt:${d.layout==="scatter"?((i%3)-1)*2:0}deg"><img src="${p.src}" alt="Memory ${i+1}"><button class="remove" onclick="removePhoto(${i})" aria-label="Remove photo">×</button><input placeholder="A little caption..." value="${escapeAttr(p.caption||"")}" onchange="captionPhoto(${i},this.value)"></div>`).join("")+'</div>';
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function pageNo(n){return `<div class="page-no">${String(n).padStart(2,"0")} · DEAR 2027</div>`}
+function render(){
+ const L=$("left"),R=$("right"),p=pages[index];
+ if(p.kind==="quote"){
+ L.innerHTML=`<div class="smallcaps">${p.tag}</div><h2>${p.title}</h2><div class="goldline"></div><p>${p.body}</p>${pageNo(index*2+1)}`;
+ R.innerHTML=`<div class="center"><div style="font-size:34px;color:#b18a43">✦</div><div class="quote">“${p.quote}”</div><div class="goldline" style="width:70%"></div><div class="smallcaps">A NEW CHAPTER AWAITS</div></div>${pageNo(index*2+2)}`;
+ }else if(p.kind==="title"){
+ L.innerHTML=`<div class="center"><div class="smallcaps">A fresh beginning</div><div class="quote" style="margin-top:25px">A place for the days that make a life.</div>${pageNo(index*2+1)}</div>`;
+ R.innerHTML=`<div class="center"><div class="my-word">my</div><div class="big-year">2027</div><div class="goldline" style="width:65%"></div><div class="smallcaps">THE YEAR I MAKE MY OWN</div>${pageNo(index*2+2)}</div>`;
+ }else if(p.kind==="month"){
+ const i=p.month,state=monthState(i),m=months[i],note=saved.notes[i]||"",photos=saved.photos[i]||[];
+ if(state!=="open"){
+ const msg=state==="future"?`This chapter opens on 1 ${m} 2027.`:`This chapter has been gently tucked away. It was available through the first six days after ${m}.`;
+ L.innerHTML=`<div class="lock-card"><div class="lock-icon">✧</div><div class="smallcaps">${m.toUpperCase()} · 2027</div><h2>${state==="future"?"Not yet.":"This chapter is resting."}</h2><p>${msg}</p><p class="smallcaps">Come back when its time arrives</p></div>${pageNo(index*2+1)}`;
+ R.innerHTML=`<div class="lock-card"><div class="lock-icon">⌑</div><h3>A page kept for its moment</h3><p>Every month has its own little door. It opens and closes with the calendar on this device.</p></div>${pageNo(index*2+2)}`;
+ }else{
+ L.innerHTML=`<div class="month-head"><div class="month">${m}</div><div class="year">2027</div></div><div class="smallcaps">THE DAYS I WANT TO REMEMBER</div><div class="write-label">Dear diary,</div><textarea id="note" placeholder="Today, I want to remember…">${esc(note)}</textarea><div class="write-label">A little thing I’m grateful for</div><input id="gratitude" value="${esc(saved.gratitude?.[i]||"")}" placeholder="Write a small thing…" style="width:100%;border:0;border-bottom:1px solid #b9a276;background:transparent;outline:0;color:#55452e;padding:7px 2px;font:italic 14px Georgia">${pageNo(index*2+1)}`;
+ const photoHtml=photos.map((src,j)=>`<div class="photo" style="--r:${j%2?1.2:-1.2}deg"><img src="${src}" alt="Memory ${j+1}"><small>MEMORY ${j+1}</small><button data-remove="${j}" aria-label="Remove photo">×</button></div>`).join("");
+ R.innerHTML=`<div class="month-head"><div class="month">Little moments</div><div class="year">${short[i]} / 27</div></div><div class="photo-tools"><label class="tool">＋ ADD PHOTOS<input id="photos" type="file" accept="image/*" multiple hidden></label><button class="tool" id="layout">✧ ${photos.length} SAVED</button></div><div class="photo-grid">${photoHtml||`<div style="grid-column:1/-1;text-align:center;padding:35px 8px;color:#a28a5b;font-style:italic">Leave a little space for a memory…</div>`}</div><div class="smallcaps" style="margin-top:15px">THE MONTH IN PICTURES</div>${pageNo(index*2+2)}`;
+ }
+ }else if(p.kind==="end"){
+ L.innerHTML=`<div class="center"><div class="smallcaps">The next chapter</div><div class="end-year">${p.title}</div><div class="goldline" style="width:70%"></div><h3>${p.subtitle}</h3>${pageNo(index*2+1)}</div>`;
+ R.innerHTML=`<div class="center"><div class="quote">Take the good with you. Leave room for better.</div><div class="footer-credit">A LITTLE JOURNAL, MADE WITH CARE · AMEEN</div>${pageNo(index*2+2)}</div>`;
+ }else{
+ L.innerHTML=`<div class="center"><div style="font-size:36px;color:#b18a43">✦</div><div class="end-year" style="font-size:clamp(40px,8vw,75px)">Thank you,<br>2027.</div><p>For every lesson, every laugh, every unexpected page.</p>${pageNo(index*2+1)}</div>`;
+ R.innerHTML=`<div class="center"><div class="smallcaps">A new beginning</div><h2 style="font-size:clamp(34px,7vw,62px);color:#96713a">Happy<br>New Year</h2><div class="goldline" style="width:70%"></div><div class="quote">May the next chapter be full of wonder.</div>${pageNo(index*2+2)}</div>`;
+ }
+ $("counter").textContent=`${index+1} / ${pages.length} · ${p.kind==="month"?months[p.month].toUpperCase():p.kind.toUpperCase()}`;
+ $("prev").disabled=index===0;$("next").disabled=index===pages.length-1;
+ $("status").textContent=`DEAR 2027 · ${dateNow().toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"})}`;
+ bindPage();
 }
-function escapeAttr(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
-function exportJournal(){
- const payload={title:"Dear 2027",exportedAt:new Date().toISOString(),months:db,closing:db.closing||""};
- const blob=new Blob([JSON.stringify(payload)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="Dear-2027-diary-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+function bindPage(){
+ const note=$("note");if(note)note.addEventListener("input",()=>{const i=pages[index].month;saved.notes[i]=note.value;persist()});
+ const gr=$("gratitude");if(gr)gr.addEventListener("input",()=>{const i=pages[index].month;saved.gratitude ||= {};saved.gratitude[i]=gr.value;persist()});
+ const inp=$("photos");if(inp)inp.addEventListener("change",async e=>{const i=pages[index].month;saved.photos[i] ||= [];for(const f of [...e.target.files]){if(!f.type.startsWith("image/"))continue;const data=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)});saved.photos[i].push(data)}persist();render()});
+ document.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();saved.photos[pages[index].month].splice(Number(b.dataset.remove),1);persist();render()}));
+ const layout=$("layout");if(layout)layout.onclick=()=>toast("Photos are arranged as a keepsake collage.");
 }
-document.getElementById("homeBtn").addEventListener("click",()=>showScreen("months"));
-renderMonths();
-if(!localStorage.getItem("dear2027_seen")){localStorage.setItem("dear2027_seen","1");}
+function turn(dir){
+ if(turning||!opened)return;
+ const next=index+dir;if(next<0||next>=pages.length)return;
+ const p=pages[next];if(p.kind==="month"&&monthState(p.month)!=="open"){index=next;render();clickSound();return}
+ turning=true;clickSound();const old=$("spread"),clone=old.cloneNode(true);clone.id="turning";clone.classList.add(dir>0?"turn":"backturn");$("book").appendChild(clone);
+ index=next;render();setTimeout(()=>{clone.remove();turning=false},800);
+}
+function openBook(){if(opened)return;opened=true;clickSound();$("cover").classList.add("open");setTimeout(()=>$("cover").style.display="none",950);render()}
+$("cover").addEventListener("click",openBook);$("cover").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")openBook()});
+$("next").onclick=()=>turn(1);$("prev").onclick=()=>turn(-1);
+$("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"♫ ON":"♫ OFF";if(soundOn)clickSound()};
+let startX=0,startY=0;
+$("book").addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
+$("book").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.15){if(!opened)openBook();else turn(dx<0?1:-1)}},{passive:true});
+$("book").addEventListener("click",e=>{if(!opened)return;if(e.target.closest("button,label,textarea,input"))return;});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")turn(1);if(e.key==="ArrowLeft")turn(-1);if(e.key==="Escape")toast("Your pages save automatically.")});
+render();
 </script>
 </body></html>

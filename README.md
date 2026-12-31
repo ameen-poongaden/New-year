@@ -1,12 +1,4 @@
-# Dear 2027
+# DEAR 2027
+A book-style digital diary for Android. Swipe to turn pages, write monthly notes, add photos, and keep a private record of the year.
 
-An elegant, offline-first digital diary with twelve decorated monthly chapters, a writing page and a flexible photo collage page for each month.
-
-## Build
-Push this project to GitHub. The included GitHub Actions workflow builds a debug APK on every push to `main`, or by manual workflow dispatch.
-
-## Storage
-Entries and photo data are stored in the app's local WebView storage. Use **BACK UP** in a month to export a JSON backup. Keep backups somewhere safe. Clearing app data or uninstalling the app can erase local journal content.
-
-## Credits
-A small creation by Ameen.
+The diary uses the device's local date and time automatically. No date/time permission is needed. Monthly pages open on the first day of their month and remain available through the sixth day of the following month. They lock from the seventh day onward. Notes and photos are stored locally on the device.
