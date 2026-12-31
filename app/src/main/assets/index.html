@@ -7,10 +7,10 @@
 <title>Dear 2027 | A year worth keeping</title>
 <style>
 :root{--ink:#28231d;--gold:#b18a43;--gold2:#e1c783;--paper:#f2e8cf;--paper2:#e8d9b7;--muted:#75684f;--shadow:rgba(0,0,0,.42)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 42%,#3a3329 0,#191714 58%,#090909 100%);color:var(--ink);touch-action:pan-y}
-button,input,textarea{font:inherit}.stage{height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px 12px 62px;position:relative;perspective:1800px}
-.book{position:relative;width:min(94vw,760px);height:min(76dvh,680px);min-height:430px;transform-style:preserve-3d;filter:drop-shadow(0 25px 25px #0009)}
-.spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;transform-style:preserve-3d}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:Georgia,"Times New Roman",serif;background:#3a2111 url("wood-desk.jpg") center center/cover fixed no-repeat;color:var(--ink);touch-action:pan-y}body:before{content:"";position:fixed;inset:0;background:linear-gradient(120deg,#140b0580,#160b0540 45%,#09050399);pointer-events:none}
+button,input,textarea{font:inherit}.stage{height:100dvh;display:flex;align-items:center;justify-content:center;padding:48px 12px 78px;position:relative;perspective:2200px;isolation:isolate}
+.book{position:relative;width:min(94vw,calc((100dvh - 170px)*1.48),900px);height:min(calc(94vw / 1.48),calc(100dvh - 170px),610px);min-height:0;aspect-ratio:1.48/1;transform:rotate(-2.2deg) rotateX(3deg);transform-style:preserve-3d;filter:drop-shadow(0 27px 23px #120802b8)}.book:before{content:"";position:absolute;z-index:-1;inset:5px -10px -9px 5px;border-radius:9px;background:linear-gradient(90deg,#4d351b,#d0b77e 3%,#8a6b3c 5%,#e6d4a6 9%,#8a6a3d 96%,#3c2815);box-shadow:0 12px 20px #0008}.book:after{content:"";position:absolute;z-index:8;top:0;bottom:0;left:50%;width:16px;transform:translateX(-50%);background:linear-gradient(90deg,#6d5430aa,#fff2,#4a351d66);pointer-events:none;mix-blend-mode:multiply}
+.spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;transform-style:preserve-3d;border-radius:8px;overflow:hidden}
 .page{position:relative;min-width:0;overflow:hidden;background:linear-gradient(100deg,#e8d9b7,#f5edda 16%,#f2e8cf 75%,#e6d5af);padding:clamp(17px,3.2vw,34px);box-shadow:inset 0 0 22px #8e70421c,inset 0 0 2px #7a5a2b;border:1px solid #d0bd92}
 .page.left{border-radius:7px 2px 2px 7px;background:linear-gradient(90deg,#d9c79f,#f2e8cf 12%,#f5eddc 100%);box-shadow:inset -13px 0 18px -18px #33220e}
 .page.right{border-radius:2px 7px 7px 2px;background:linear-gradient(270deg,#d9c79f,#f2e8cf 12%,#f5eddc 100%);box-shadow:inset 13px 0 18px -18px #33220e}
@@ -29,7 +29,7 @@ button,input,textarea{font:inherit}.stage{height:100dvh;display:flex;align-items
 .cover-rule{width:92px;height:1px;background:linear-gradient(90deg,transparent,#d7b45e,transparent);margin:22px auto}
 .cover-sub{font:11px Arial;letter-spacing:3px;text-transform:uppercase;color:#d8c69a}
 .cover-tap{font:10px Arial;letter-spacing:2px;color:#9c885b;margin-top:48px}
-.cover-seal{font-size:25px;margin-top:25px;color:#d4b66d}
+.cover-seal{font-size:25px;margin-top:25px;color:#d4b66d}.brand-mark{position:absolute;top:17px;left:18px;z-index:12;width:34px;height:34px;border:1px solid #d5b66e;border-radius:50%;display:grid;place-items:center;color:#d5b66e;font:italic 17px Georgia;background:#17130eaa;box-shadow:0 2px 8px #0008}.brand-mark:after{content:"D"}.hand-hint{position:absolute;right:-19px;bottom:10%;z-index:15;color:#fff2d0;text-shadow:0 2px 5px #000;font:11px Arial;letter-spacing:1px;display:flex;align-items:center;gap:4px;transform:rotate(2deg);pointer-events:none;animation:handNudge 1.8s ease-in-out infinite}.hand-hint b{font-size:30px;line-height:1;filter:drop-shadow(0 2px 3px #000)}@keyframes handNudge{0%,100%{translate:0 0}50%{translate:-8px 0}}
 h2{font-size:clamp(25px,5vw,42px);font-weight:normal;line-height:1.05;margin:10px 0 18px;color:#4a3820}
 h3{font-size:clamp(19px,3vw,25px);font-weight:normal;color:#6a512a;margin:4px 0 14px}
 p{font-size:clamp(13px,1.8vw,16px);line-height:1.65;color:#574c3b}
@@ -63,12 +63,12 @@ textarea{width:100%;height:clamp(150px,31vh,280px);resize:none;border:0;outline:
 .ctrl:disabled{opacity:.25}.hint{font:10px Arial;color:#9b8a69}
 .status{position:absolute;top:12px;left:0;right:0;text-align:center;color:#a89369;font:9px Arial;letter-spacing:2px;text-transform:uppercase}
 .toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#201d18;color:#e7d4a6;border:1px solid #92723e;padding:10px 15px;border-radius:20px;font:12px Arial;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}
-@media(max-width:560px){.stage{padding:34px 8px 65px}.book{width:96vw;height:min(70dvh,610px);min-height:400px}.page{padding:17px 14px}.page:after{inset:6px}.photo-grid{gap:5px}.photo{padding:4px 4px 16px}.photo img{height:75px}textarea{height:clamp(130px,28vh,220px)}}
+@media(max-width:560px){.stage{padding:44px 8px 82px}.book{width:min(96vw,calc((100dvh - 190px)*1.42));height:auto;aspect-ratio:1.42/1;min-height:0}.page{padding:13px 11px}.page:after{inset:6px}.photo-grid{gap:5px}.photo{padding:4px 4px 16px}.photo img{height:75px}textarea{height:clamp(95px,19vh,180px)}.hand-hint{right:-5px;bottom:6%;font-size:9px}.hand-hint b{font-size:25px}}
 </style>
 </head>
 <body>
 <div class="stage">
-<div class="status" id="status">A year worth keeping · 2027</div>
+<div class="status" id="status"><span style="display:inline-grid;place-items:center;border:1px solid #d5b66e;border-radius:50%;width:19px;height:19px;margin-right:7px;color:#e2c47e;font:italic 12px Georgia">D</span> A year worth keeping · 2027</div>
 <div class="book" id="book" aria-label="Dear 2027 diary">
 <div class="spread" id="spread">
 <section class="page left" id="left"></section><section class="page right" id="right"></section>
@@ -76,6 +76,7 @@ textarea{width:100%;height:clamp(150px,31vh,280px);resize:none;border:0;outline:
 <div class="cover" id="cover" role="button" tabindex="0" aria-label="Open diary">
 <div class="cover-inner"><div class="cover-kicker">A private little universe</div><div class="cover-rule"></div><h1>DEAR<br>2027</h1><div class="cover-rule"></div><div class="cover-sub">A year worth keeping</div><div class="cover-seal">✦</div><div class="cover-tap">SWIPE OR TAP TO OPEN</div></div>
 </div>
+<div class="hand-hint" id="handHint"><b>☞</b><span>SWIPE TO TURN</span></div>
 </div>
 <div class="controls">
 <button class="ctrl" id="prev" aria-label="Previous page">‹</button>
@@ -97,7 +98,7 @@ const pages=[
 {kind:"end",title:"2028…",subtitle:"HERE I COME."},
 {kind:"final",title:"Happy New Year"}
 ];
-let index=0,opened=false,soundOn=true,turning=false;
+let index=0,opened=false,soundOn=true,turning=false;$("handHint").style.display="none";
 const $=id=>document.getElementById(id);
 const storageKey="dear2027-book-v2";
 let saved={notes:{},photos:{}};
@@ -139,7 +140,7 @@ function render(){
  L.innerHTML=`<div class="lock-card"><div class="lock-icon">✧</div><div class="smallcaps">${m.toUpperCase()} · 2027</div><h2>${state==="future"?"Not yet.":"This chapter is resting."}</h2><p>${msg}</p><p class="smallcaps">Come back when its time arrives</p></div>${pageNo(index*2+1)}`;
  R.innerHTML=`<div class="lock-card"><div class="lock-icon">⌑</div><h3>A page kept for its moment</h3><p>Every month has its own little door. It opens and closes with the calendar on this device.</p></div>${pageNo(index*2+2)}`;
  }else{
- L.innerHTML=`<div class="month-head"><div class="month">${m}</div><div class="year">2027</div></div><div class="smallcaps">THE DAYS I WANT TO REMEMBER</div><div class="write-label">Dear diary,</div><textarea id="note" placeholder="Today, I want to remember…">${esc(note)}</textarea><div class="write-label">A little thing I’m grateful for</div><input id="gratitude" value="${esc(saved.gratitude?.[i]||"")}" placeholder="Write a small thing…" style="width:100%;border:0;border-bottom:1px solid #b9a276;background:transparent;outline:0;color:#55452e;padding:7px 2px;font:italic 14px Georgia">${pageNo(index*2+1)}`;
+ L.innerHTML=`<div class="month-head"><div class="month">${m}</div><div class="year">2027</div></div><div class="smallcaps">THE DAYS I WANT TO REMEMBER</div><div class="write-label">A note to this month</div><p style="font-style:italic;font-size:12px;margin:7px 0 10px;color:#8b7652">What surprised me? What made me smile? What do I want to carry forward?</p><div class="write-label">Dear diary,</div><textarea id="note" placeholder="Today, I want to remember…">${esc(note)}</textarea><div class="write-label">A little thing I’m grateful for</div><input id="gratitude" value="${esc(saved.gratitude?.[i]||"")}" placeholder="Write a small thing…" style="width:100%;border:0;border-bottom:1px solid #b9a276;background:transparent;outline:0;color:#55452e;padding:7px 2px;font:italic 14px Georgia">${pageNo(index*2+1)}`;
  const photoHtml=photos.map((src,j)=>`<div class="photo" style="--r:${j%2?1.2:-1.2}deg"><img src="${src}" alt="Memory ${j+1}"><small>MEMORY ${j+1}</small><button data-remove="${j}" aria-label="Remove photo">×</button></div>`).join("");
  R.innerHTML=`<div class="month-head"><div class="month">Little moments</div><div class="year">${short[i]} / 27</div></div><div class="photo-tools"><label class="tool">＋ ADD PHOTOS<input id="photos" type="file" accept="image/*" multiple hidden></label><button class="tool" id="layout">✧ ${photos.length} SAVED</button></div><div class="photo-grid">${photoHtml||`<div style="grid-column:1/-1;text-align:center;padding:35px 8px;color:#a28a5b;font-style:italic">Leave a little space for a memory…</div>`}</div><div class="smallcaps" style="margin-top:15px">THE MONTH IN PICTURES</div>${pageNo(index*2+2)}`;
  }
