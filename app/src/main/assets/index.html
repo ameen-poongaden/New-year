@@ -98,8 +98,8 @@ const pages=[
 {kind:"end",title:"2028…",subtitle:"HERE I COME."},
 {kind:"final",title:"Happy New Year"}
 ];
-let index=0,opened=false,soundOn=true,turning=false;$("handHint").style.display="none";
 const $=id=>document.getElementById(id);
+let index=0,opened=false,soundOn=true,turning=false;$("handHint").style.display="none";
 const storageKey="dear2027-book-v2";
 let saved={notes:{},photos:{}};
 try{saved=Object.assign(saved,JSON.parse(localStorage.getItem(storageKey)||"{}"));saved.notes ||= {};saved.photos ||= {}}catch(e){}
