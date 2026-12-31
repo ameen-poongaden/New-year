@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050708">
+<title>UNKNOWN</title>
+<style>
+:root{--bg:#050708;--panel:#0b1011;--line:#1b2928;--green:#9dffbd;--muted:#71827d;--white:#e8f0eb;--red:#ff5f68}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 20%,#10201b 0%,#070b0b 42%,#050708 76%)}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 22px;position:relative}
+main:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(120,255,180,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,255,180,.12) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.shell{width:min(100%,440px);position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:10px monospace;letter-spacing:2px;margin-bottom:30px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 12px var(--green);margin-right:8px}
+.panel{border:1px solid var(--line);background:rgba(8,14,14,.88);padding:26px 22px;box-shadow:0 18px 70px #0009;position:relative}
+.panel:before{content:"";position:absolute;left:-1px;top:22px;width:2px;height:42px;background:var(--green);box-shadow:0 0 14px var(--green)}
+.kicker{font:10px monospace;color:var(--green);letter-spacing:2.5px;margin-bottom:18px}
+h1{font-size:clamp(42px,13vw,66px);letter-spacing:-3px;margin:0 0 10px;font-weight:800}
+h2{font-size:25px;letter-spacing:-.8px;margin:0 0 13px}
+p{color:#9aa9a2;line-height:1.65;font-size:14px;margin:0 0 18px}
+.rule{height:1px;background:var(--line);margin:22px 0}
+.status{font:11px monospace;color:var(--muted);line-height:2}
+button{width:100%;border:1px solid #47765b;background:#10251a;color:var(--green);padding:16px 14px;font:12px monospace;letter-spacing:2px;margin-top:14px;cursor:pointer}
+button:active{background:#1b3b29}
+input{width:100%;background:#070c0c;border:1px solid #263b35;color:var(--white);padding:15px;font:14px monospace;outline:none;margin:8px 0 4px}
+input:focus{border-color:var(--green)}
+.hidden{display:none!important}.progress{height:2px;background:#14201c;margin:0 0 24px}.bar{height:100%;background:var(--green);width:0;transition:width .5s}
+.choice{display:block;text-align:left;background:#0a1110;border:1px solid #1b3029;color:#cbd8d0;padding:15px;margin:9px 0;font:12px monospace;letter-spacing:.4px}
+.choice:active{border-color:var(--green)}
+.glitch{animation:glitch .16s steps(2) 4}
+@keyframes glitch{0%{transform:translate(0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0)}}
+.cursor:after{content:"_";color:var(--green);animation:blink 1s infinite}@keyframes blink{50%{opacity:0}}
+.big{font:clamp(30px,9vw,48px) monospace;color:var(--green);letter-spacing:-2px;margin:14px 0}
+.small{font:10px monospace;color:var(--muted);letter-spacing:1.5px}
+.footer{text-align:center;color:#52615b;font:9px monospace;letter-spacing:1.4px;margin-top:22px}
+</style>
+</head>
+<body>
+<main><div class="shell">
+  <div class="top"><span><i class="dot"></i>UNKNOWN // LOCAL INSTANCE</span><span>v.01</span></div>
+
+  <section class="panel" id="screen0">
+    <div class="kicker">UNREGISTERED SYSTEM DETECTED</div>
+    <h1>UNKNOWN<span style="color:var(--green)">.</span></h1>
+    <p>This interface was not designed to be found. Yet here you are.</p>
+    <div class="rule"></div>
+    <div class="status">CONNECTION ........ LOCAL<br>TRACE ............. DISABLED<br>USER .............. UNIDENTIFIED</div>
+    <button onclick="start()">INITIALIZE SYSTEM ↗</button>
+  </section>
+
+  <section class="panel hidden" id="screen1">
+    <div class="kicker">01 / IDENTIFICATION</div>
+    <h2>Let's establish a record.</h2>
+    <p>What should this system call you? A nickname is enough. Nothing is stored or sent anywhere.</p>
+    <input id="nickname" maxlength="18" placeholder="ENTER A NICKNAME" autocomplete="off">
+    <button onclick="identify()">CONFIRM IDENTITY ↗</button>
+  </section>
+
+  <section class="panel hidden" id="screen2">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="kicker" id="step">02 / CALIBRATION</div>
+    <h2 id="question">Choose carefully.</h2>
+    <p id="sub">There are no wrong answers. Probably.</p>
+    <div id="choices"></div>
+  </section>
+
+  <section class="panel hidden" id="screen3">
+    <div class="kicker">SYSTEM NOTICE // 0x04</div>
+    <h2>That is… unexpected.</h2>
+    <p id="notice">Your responses have produced an irregular result.</p>
+    <div class="rule"></div>
+    <div class="status cursor" id="scan">RUNNING SECONDARY ANALYSIS</div>
+    <button onclick="reveal()">INSPECT ANOMALY ↗</button>
+  </section>
+
+  <section class="panel hidden" id="screen4">
+    <div class="kicker">CRITICAL DISCOVERY</div>
+    <div class="big">WAIT.</div>
+    <h2>The system was never analysing you.</h2>
+    <p>It was trying to figure out why someone would spend their time building an entire mysterious app just to make one friend say…</p>
+    <div class="rule"></div>
+    <div class="big" style="font-size:clamp(24px,7vw,36px)">"HOW DID YOU MAKE THIS?!"</div>
+    <p>Case solved. The unidentified person behind this system is its creator. And yes, this whole thing was made for you to discover.</p>
+    <div class="status">CREATOR .......... SOMEONE YOU KNOW<br>MISSION .......... MAKE YOU SMILE<br>STATUS ........... SUCCESS, WE HOPE</div>
+    <button onclick="again()">RESTART THE EXPERIENCE ↻</button>
+  </section>
+  <div class="footer">NO DATA COLLECTION · NO NETWORK ACCESS · JUST A LITTLE CURIOSITY</div>
+</div></main>
+<script>
+let who="friend", answers=[];
+const questions=[
+ {q:"A strange door appears in an empty hallway. What do you do?",s:"Your first instinct says a lot.",a:["Open it. Obviously.","Look for a sign first.","Walk away. Suspicious."]},
+ {q:"You get one mysterious ability for 24 hours.",s:"Choose your temporary superpower.",a:["Read the room instantly.","Pause time for a moment.","Know the answer to one question."]},
+ {q:"Which message would you rather receive?",s:"No overthinking. Pick one.",a:["'I have a surprise for you.'","'You were right all along.'","'I made something. It's for you.'"]}
+];
+function show(n){document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));document.getElementById('screen'+n).classList.remove('hidden');}
+function start(){show(1)}
+function identify(){let v=document.getElementById('nickname').value.trim();who=v||"friend";showQuestion(0)}
+function showQuestion(i){
+ if(i>=questions.length){show(3);document.getElementById('notice').textContent=who+", your answers have triggered an unusual pattern. The system needs to inspect one final anomaly.";return}
+ show(2);let q=questions[i];document.getElementById('step').textContent="0"+(i+2)+" / CALIBRATION";document.getElementById('question').textContent=q.q;document.getElementById('sub').textContent=q.s;document.getElementById('bar').style.width=(i/3*100)+"%";
+ let c=document.getElementById('choices');c.innerHTML="";q.a.forEach((a,j)=>{let b=document.createElement('button');b.className='choice';b.textContent="0"+(j+1)+"  /  "+a;b.onclick=()=>{answers[i]=j;showQuestion(i+1)};c.appendChild(b)});
+}
+function reveal(){show(4);document.getElementById('screen4').classList.add('glitch')}
+function again(){answers=[];document.getElementById('nickname').value="";show(0)}
+</script>
+</body></html>
