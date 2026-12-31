@@ -1,109 +1,231 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#050708">
-<title>UNKNOWN</title>
+<meta name="theme-color" content="#f8f5ee">
+<title>Dear 2027</title>
 <style>
-:root{--bg:#050708;--panel:#0b1011;--line:#1b2928;--green:#9dffbd;--muted:#71827d;--white:#e8f0eb;--red:#ff5f68}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
-body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 20%,#10201b 0%,#070b0b 42%,#050708 76%)}
-main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 22px;position:relative}
-main:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(120,255,180,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,255,180,.12) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
-.shell{width:min(100%,440px);position:relative;z-index:1}
-.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:10px monospace;letter-spacing:2px;margin-bottom:30px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 12px var(--green);margin-right:8px}
-.panel{border:1px solid var(--line);background:rgba(8,14,14,.88);padding:26px 22px;box-shadow:0 18px 70px #0009;position:relative}
-.panel:before{content:"";position:absolute;left:-1px;top:22px;width:2px;height:42px;background:var(--green);box-shadow:0 0 14px var(--green)}
-.kicker{font:10px monospace;color:var(--green);letter-spacing:2.5px;margin-bottom:18px}
-h1{font-size:clamp(42px,13vw,66px);letter-spacing:-3px;margin:0 0 10px;font-weight:800}
-h2{font-size:25px;letter-spacing:-.8px;margin:0 0 13px}
-p{color:#9aa9a2;line-height:1.65;font-size:14px;margin:0 0 18px}
-.rule{height:1px;background:var(--line);margin:22px 0}
-.status{font:11px monospace;color:var(--muted);line-height:2}
-button{width:100%;border:1px solid #47765b;background:#10251a;color:var(--green);padding:16px 14px;font:12px monospace;letter-spacing:2px;margin-top:14px;cursor:pointer}
-button:active{background:#1b3b29}
-input{width:100%;background:#070c0c;border:1px solid #263b35;color:var(--white);padding:15px;font:14px monospace;outline:none;margin:8px 0 4px}
-input:focus{border-color:var(--green)}
-.hidden{display:none!important}.progress{height:2px;background:#14201c;margin:0 0 24px}.bar{height:100%;background:var(--green);width:0;transition:width .5s}
-.choice{display:block;text-align:left;background:#0a1110;border:1px solid #1b3029;color:#cbd8d0;padding:15px;margin:9px 0;font:12px monospace;letter-spacing:.4px}
-.choice:active{border-color:var(--green)}
-.glitch{animation:glitch .16s steps(2) 4}
-@keyframes glitch{0%{transform:translate(0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0)}}
-.cursor:after{content:"_";color:var(--green);animation:blink 1s infinite}@keyframes blink{50%{opacity:0}}
-.big{font:clamp(30px,9vw,48px) monospace;color:var(--green);letter-spacing:-2px;margin:14px 0}
-.small{font:10px monospace;color:var(--muted);letter-spacing:1.5px}
-.footer{text-align:center;color:#52615b;font:9px monospace;letter-spacing:1.4px;margin-top:22px}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+:root{--paper:#f8f5ee;--ink:#292820;--muted:#8b877b;--gold:#ad9160;--line:#ded7c8;--white:#fffdf8}
+*{box-sizing:border-box}body{margin:0;background:#e8e2d7;color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:980px;min-height:100vh;margin:auto;background:var(--paper);box-shadow:0 0 60px #453c2c20;overflow:hidden}
+.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #ded7c866;background:#f8f5eeeF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font:italic 20px 'Playfair Display';letter-spacing:.3px}.top small{font-size:9px;letter-spacing:2px;color:var(--muted)}
+.iconbtn{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:50%;width:34px;height:34px}
+.screen{display:none}.screen.active{display:block}
+.cover{min-height:calc(100vh - 58px);padding:54px 28px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;background:radial-gradient(ellipse at 50% 42%,#fffdf8 0%,#f8f5ee 58%,#eee7d9 100%)}
+.cover:before,.cover:after{content:"";position:absolute;inset:17px;border:1px solid #b49a6a66;pointer-events:none}.cover:after{inset:23px;border-color:#b49a6a33}
+.cover-kicker{font-size:9px;letter-spacing:4px;color:var(--gold);margin-bottom:36px}
+.cover h1{font:500 clamp(54px,12vw,96px)/.95 'Playfair Display';letter-spacing:-3px;margin:0;color:#292820}
+.cover h1 span{display:block;font-style:italic;font-size:.72em;color:#a68a5b;margin-top:13px;letter-spacing:0}
+.cover-rule{width:55px;height:1px;background:var(--gold);margin:32px auto 20px}
+.cover-sub{font:italic 18px 'Playfair Display';color:#777164}
+.cover-foot{position:absolute;bottom:48px;font-size:9px;letter-spacing:2.2px;color:#938b7c}
+.cover-btn{margin-top:40px;border:1px solid #a99165;background:#292820;color:#fffdf8;padding:14px 27px;letter-spacing:2px;font-size:10px}
+.intro{padding:42px 28px 60px;max-width:760px;margin:auto;min-height:calc(100vh - 58px)}
+.eyebrow{font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.intro h2{font:500 42px/1.1 'Playfair Display';margin:18px 0}
+.intro p{font:18px/1.8 'Playfair Display';color:#625e54}
+.intro .signature{font:italic 22px 'Playfair Display';margin-top:36px}
+.intro-actions{display:flex;gap:10px;margin-top:35px;flex-wrap:wrap}
+.primary,.secondary{padding:12px 18px;font-size:10px;letter-spacing:1.5px;border:1px solid #a99165}
+.primary{background:#292820;color:white}.secondary{background:transparent;color:#514b40}
+.months{padding:30px 20px 50px;max-width:850px;margin:auto}
+.months-head{text-align:center;margin:12px 0 26px}.months-head h2{font:42px 'Playfair Display';margin:10px 0 4px}
+.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.month-card{min-height:126px;padding:17px 13px;text-align:left;border:1px solid #ded4c1;background:linear-gradient(145deg,#fffdf8,#f0eadf);position:relative;color:var(--ink);overflow:hidden}
+.month-card:after{content:"";position:absolute;width:76px;height:76px;border:1px solid #b69b6c44;border-radius:50%;right:-25px;bottom:-30px}
+.month-card .num{font:italic 13px 'Playfair Display';color:var(--gold)}
+.month-card strong{display:block;font:22px 'Playfair Display';margin-top:7px;font-weight:500}
+.month-card small{font-size:8px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.month-card .dot{position:absolute;right:13px;top:17px;color:#a48a5c}
+.spread-wrap{padding:18px 12px 36px;max-width:980px;margin:auto}
+.spread-top{display:flex;align-items:center;justify-content:space-between;margin:0 6px 15px}
+.back{border:0;background:none;color:#746e61;font-size:11px;letter-spacing:1px;padding:9px 0}
+.month-name{font:italic 30px 'Playfair Display';text-align:center}
+.spread-tools{display:flex;gap:7px;align-items:center}
+.tool{border:1px solid var(--line);background:#fffdf8;color:#5d584d;padding:9px 11px;font-size:9px;letter-spacing:.5px}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:0;filter:drop-shadow(0 12px 22px #51452b18)}
+.page{min-height:590px;background:#fffdf8;position:relative;padding:34px 27px 27px;overflow:hidden;border:1px solid #e5dccb}
+.page.left{border-right:0;background:linear-gradient(90deg,#fffdf8,#fbf8f0)}
+.page.right{border-left:1px solid #e7dfd0;background:linear-gradient(90deg,#f7f2e8,#fffdf8)}
+.page:before{content:"";position:absolute;inset:12px;border:1px solid #b49a6a38;pointer-events:none}
+.page-deco{position:absolute;right:24px;top:23px;color:#b59a6b;font:italic 23px 'Playfair Display';opacity:.7}
+.page-number{position:absolute;bottom:19px;left:0;right:0;text-align:center;font:italic 11px 'Playfair Display';color:#aaa18f}
+.page-kicker{font-size:8px;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase}
+.page h3{font:500 34px 'Playfair Display';margin:11px 0 4px}
+.page-sub{font:italic 13px 'Playfair Display';color:#9b927f;margin-bottom:20px}
+.entry{width:100%;height:390px;resize:vertical;border:0;outline:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#ded8cc 32px);font:15px/32px 'Playfair Display';color:#484438;padding:0 3px}
+.entry::placeholder{color:#b5ad9e;font-style:italic}
+.entry-meta{font-size:9px;color:#a49b8b;margin-top:12px;letter-spacing:.5px}
+.collage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.collage-head h3{font-size:30px;margin-top:8px}
+.photo-count{font-size:9px;color:#8e8778;margin-top:5px}
+.collage-actions{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+.smallbtn{border:1px solid #d8cebb;background:#fffdf8;color:#655d4e;padding:9px 10px;font-size:9px;letter-spacing:.5px}
+.layout-select{border:1px solid #d8cebb;background:#fffdf8;color:#655d4e;padding:8px 7px;font-size:9px;max-width:115px}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start;max-height:410px;overflow:auto;padding:3px}
+.photo-grid.grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.photo-grid.film{grid-template-columns:1fr;gap:9px}
+.photo-grid.scatter{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.photo{position:relative;background:#eee7da;padding:6px 6px 22px;box-shadow:0 3px 10px #55452b18;transform:rotate(var(--tilt,0deg));}
+.photo img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#e8e0d2}
+.photo-grid.grid3 .photo{padding:3px 3px 13px}.photo-grid.grid3 .photo img{aspect-ratio:1/1}
+.photo-grid.film .photo{display:flex;gap:10px;align-items:center;padding:6px}.photo-grid.film .photo img{width:100px;aspect-ratio:4/3}
+.photo input{position:absolute;bottom:3px;left:6px;width:calc(100% - 12px);border:0;background:transparent;text-align:center;font:italic 10px 'Playfair Display';color:#766c5b;outline:0}
+.remove{position:absolute;right:4px;top:4px;border:0;border-radius:50%;background:#292820d9;color:white;width:22px;height:22px;font-size:13px;line-height:20px}
+.empty{min-height:255px;border:1px dashed #cfc3ad;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#928875}
+.empty .camera{font:38px 'Playfair Display';color:#b29a70;margin-bottom:12px}
+.empty strong{font:italic 18px 'Playfair Display';font-weight:400}
+.empty span{font-size:9px;line-height:1.7;margin-top:8px;max-width:160px}
+.save-note{text-align:center;font-size:9px;color:#9a917f;margin:15px 0}
+.bottom-nav{display:flex;justify-content:space-between;align-items:center;margin:17px 5px}
+.navbtn{border:1px solid #d6cbb8;background:#fffdf8;padding:11px 15px;color:#5c5548;font-size:9px;letter-spacing:1px}
+.navbtn:disabled{opacity:.3}
+.palette-0{--accent:#a98b5c}.palette-1{--accent:#b77f87}.palette-2{--accent:#7f947c}.palette-3{--accent:#b58c70}.palette-4{--accent:#c49a62}.palette-5{--accent:#7592a4}.palette-6{--accent:#9583a5}.palette-7{--accent:#7c987f}.palette-8{--accent:#ad896c}.palette-9{--accent:#b17d58}.palette-10{--accent:#77839c}.palette-11{--accent:#b08d55}
+.palette-1 .page:before{border-color:#bd899044}.palette-2 .page:before,.palette-7 .page:before{border-color:#849b8044}.palette-5 .page:before,.palette-10 .page:before{border-color:#8297aa55}
+.final-page{padding:50px 30px;text-align:center;max-width:760px;margin:auto;min-height:calc(100vh - 58px)}
+.final-page h2{font:italic 42px 'Playfair Display'}
+.final-page textarea{width:100%;min-height:330px;border:1px solid var(--line);background:#fffdf8;padding:20px;font:17px/1.8 'Playfair Display';outline:none;color:var(--ink)}
+.footer-credit{font-size:9px;letter-spacing:1.5px;color:#aaa08d;margin-top:30px}
+.modal{position:fixed;inset:0;background:#211f1bd9;z-index:10;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}.modalbox{background:var(--paper);padding:24px;max-width:390px;width:100%;text-align:center}
+.modalbox h3{font:28px 'Playfair Display';margin:5px}.modalbox p{font-size:12px;line-height:1.6;color:#777}
+@media(max-width:650px){.month-grid{grid-template-columns:repeat(2,1fr)}.book{grid-template-columns:1fr;gap:12px}.page{min-height:480px;border:1px solid #e5dccb!important;padding:30px 24px}.page.left{min-height:520px}.entry{height:340px}.page.right{min-height:490px}.photo-grid{max-height:370px}.spread-wrap{padding:14px 10px 30px}.month-name{font-size:26px}.spread-top{margin-bottom:8px}.tool{padding:8px}.collage-head h3{font-size:27px}}
+@media(min-width:651px){.book{perspective:1200px}.page.left{border-radius:4px 0 0 4px}.page.right{border-radius:0 4px 4px 0}}
 </style>
 </head>
 <body>
-<main><div class="shell">
-  <div class="top"><span><i class="dot"></i>UNKNOWN // LOCAL INSTANCE</span><span>v.01</span></div>
+<div class="app">
+<header class="top"><button class="iconbtn" id="homeBtn" aria-label="Home">⌂</button><div class="brand">Dear 2027</div><small>A YEAR TO REMEMBER</small></header>
 
-  <section class="panel" id="screen0">
-    <div class="kicker">UNREGISTERED SYSTEM DETECTED</div>
-    <h1>UNKNOWN<span style="color:var(--green)">.</span></h1>
-    <p>This interface was not designed to be found. Yet here you are.</p>
-    <div class="rule"></div>
-    <div class="status">CONNECTION ........ LOCAL<br>TRACE ............. DISABLED<br>USER .............. UNIDENTIFIED</div>
-    <button onclick="start()">INITIALIZE SYSTEM ↗</button>
-  </section>
+<section id="cover" class="screen active">
+ <div class="cover">
+  <div class="cover-kicker">A PERSONAL JOURNAL · 2027</div>
+  <h1>Dear<span>2027</span></h1>
+  <div class="cover-rule"></div>
+  <div class="cover-sub">A little place for everything that matters.</div>
+  <button class="cover-btn" onclick="showScreen('welcome')">OPEN YOUR DIARY&nbsp; ↗</button>
+  <div class="cover-foot">TWELVE MONTHS · COUNTLESS MEMORIES</div>
+ </div>
+</section>
 
-  <section class="panel hidden" id="screen1">
-    <div class="kicker">01 / IDENTIFICATION</div>
-    <h2>Let's establish a record.</h2>
-    <p>What should this system call you? A nickname is enough. Nothing is stored or sent anywhere.</p>
-    <input id="nickname" maxlength="18" placeholder="ENTER A NICKNAME" autocomplete="off">
-    <button onclick="identify()">CONFIRM IDENTITY ↗</button>
-  </section>
+<section id="welcome" class="screen">
+ <div class="intro">
+  <div class="eyebrow">A NOTE BEFORE YOU BEGIN</div>
+  <h2>Dear future me,</h2>
+  <p>Some days will feel ordinary. Some will become memories before you even realise it. This little book is here to keep them all.</p>
+  <p>Write without worrying about perfect words. Save the photographs you never want to forget. Let each month become a page of your own story.</p>
+  <p>When the year ends, come back here. You might be surprised by how much has changed, and by how much of you stayed the same.</p>
+  <div class="signature">With love,<br>the you who is beginning.</div>
+  <div class="intro-actions"><button class="primary" onclick="showScreen('months')">BEGIN THE YEAR</button><button class="secondary" onclick="showScreen('months')">EXPLORE MONTHS</button></div>
+ </div>
+</section>
 
-  <section class="panel hidden" id="screen2">
-    <div class="progress"><div class="bar" id="bar"></div></div>
-    <div class="kicker" id="step">02 / CALIBRATION</div>
-    <h2 id="question">Choose carefully.</h2>
-    <p id="sub">There are no wrong answers. Probably.</p>
-    <div id="choices"></div>
-  </section>
+<section id="months" class="screen">
+ <div class="months">
+  <div class="months-head"><div class="eyebrow">YOUR STORY, IN TWELVE CHAPTERS</div><h2>The yearbook</h2><div class="page-sub">Choose a month to open its pages</div></div>
+  <div class="month-grid" id="monthGrid"></div>
+ </div>
+</section>
 
-  <section class="panel hidden" id="screen3">
-    <div class="kicker">SYSTEM NOTICE // 0x04</div>
-    <h2>That is… unexpected.</h2>
-    <p id="notice">Your responses have produced an irregular result.</p>
-    <div class="rule"></div>
-    <div class="status cursor" id="scan">RUNNING SECONDARY ANALYSIS</div>
-    <button onclick="reveal()">INSPECT ANOMALY ↗</button>
-  </section>
+<section id="spread" class="screen">
+ <div class="spread-wrap">
+  <div class="spread-top"><button class="back" onclick="showScreen('months')">← ALL MONTHS</button><div class="month-name" id="spreadTitle">January</div><div class="spread-tools"><button class="tool" onclick="exportJournal()">BACK UP</button></div></div>
+  <div class="book" id="book">
+   <article class="page left" id="leftPage">
+    <div class="page-deco" id="decoLeft">✧</div>
+    <div class="page-kicker" id="monthKicker">CHAPTER 01</div>
+    <h3 id="leftMonth">January</h3>
+    <div class="page-sub" id="monthQuote">The beginning of something.</div>
+    <textarea class="entry" id="journalEntry" placeholder="Let the words find their way here..."></textarea>
+    <div class="entry-meta">A PAGE FOR THE THINGS WORTH REMEMBERING</div>
+    <div class="page-number" id="leftNumber">01</div>
+   </article>
+   <article class="page right" id="rightPage">
+    <div class="page-deco" id="decoRight">❧</div>
+    <div class="page-kicker">THE LITTLE THINGS I WANT TO KEEP</div>
+    <div class="collage-head"><div><h3>In pictures</h3><div class="photo-count" id="photoCount">No photographs yet</div></div></div>
+    <div class="collage-actions">
+      <button class="smallbtn" onclick="document.getElementById('photoInput').click()">＋ ADD PHOTOS</button>
+      <select class="layout-select" id="layoutSelect" onchange="changeLayout(this.value)">
+       <option value="polaroid">Polaroid</option><option value="grid3">Photo grid</option><option value="film">Film strip</option><option value="scatter">Scrapbook</option>
+      </select>
+      <input id="photoInput" type="file" accept="image/*" multiple hidden onchange="addPhotos(event)">
+    </div>
+    <div id="photoArea"></div>
+    <div class="page-number" id="rightNumber">02</div>
+   </article>
+  </div>
+  <div class="save-note" id="saveNote">Your pages save on this device as you write.</div>
+  <div class="bottom-nav"><button class="navbtn" id="prevBtn" onclick="moveMonth(-1)">← PREVIOUS</button><button class="navbtn" id="nextBtn" onclick="moveMonth(1)">NEXT MONTH →</button></div>
+ </div>
+</section>
 
-  <section class="panel hidden" id="screen4">
-    <div class="kicker">CRITICAL DISCOVERY</div>
-    <div class="big">WAIT.</div>
-    <h2>The system was never analysing you.</h2>
-    <p>It was trying to figure out why someone would spend their time building an entire mysterious app just to make one friend say…</p>
-    <div class="rule"></div>
-    <div class="big" style="font-size:clamp(24px,7vw,36px)">"HOW DID YOU MAKE THIS?!"</div>
-    <p>Case solved. The unidentified person behind this system is its creator. And yes, this whole thing was made for you to discover.</p>
-    <div class="status">CREATOR .......... SOMEONE YOU KNOW<br>MISSION .......... MAKE YOU SMILE<br>STATUS ........... SUCCESS, WE HOPE</div>
-    <button onclick="again()">RESTART THE EXPERIENCE ↻</button>
-  </section>
-  <div class="footer">NO DATA COLLECTION · NO NETWORK ACCESS · JUST A LITTLE CURIOSITY</div>
-</div></main>
+<section id="closing" class="screen">
+ <div class="final-page">
+  <div class="eyebrow">WHEN THE YEAR HAS TURNED</div>
+  <h2>Dear 2028,</h2>
+  <p class="page-sub">A note from the person who lived 2027.</p>
+  <textarea id="closingText" placeholder="Before I step into another year, here's what I want to remember..."></textarea>
+  <div class="intro-actions" style="justify-content:center"><button class="primary" onclick="showScreen('months')">REVISIT MY YEAR</button><button class="secondary" onclick="exportJournal()">EXPORT MY DIARY</button></div>
+  <div class="footer-credit">A LITTLE JOURNAL, MADE WITH CARE · AMEEN</div>
+ </div>
+</section>
+</div>
+<div class="modal" id="modal"><div class="modalbox"><h3>Keep your memories safe</h3><p>Your diary is stored in this app on this device. Export a backup regularly to keep your writing and photographs safe if you change phones or reinstall the app.</p><button class="primary" onclick="document.getElementById('modal').classList.remove('show')">I UNDERSTAND</button></div></div>
 <script>
-let who="friend", answers=[];
-const questions=[
- {q:"A strange door appears in an empty hallway. What do you do?",s:"Your first instinct says a lot.",a:["Open it. Obviously.","Look for a sign first.","Walk away. Suspicious."]},
- {q:"You get one mysterious ability for 24 hours.",s:"Choose your temporary superpower.",a:["Read the room instantly.","Pause time for a moment.","Know the answer to one question."]},
- {q:"Which message would you rather receive?",s:"No overthinking. Pick one.",a:["'I have a surprise for you.'","'You were right all along.'","'I made something. It's for you.'"]}
-];
-function show(n){document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));document.getElementById('screen'+n).classList.remove('hidden');}
-function start(){show(1)}
-function identify(){let v=document.getElementById('nickname').value.trim();who=v||"friend";showQuestion(0)}
-function showQuestion(i){
- if(i>=questions.length){show(3);document.getElementById('notice').textContent=who+", your answers have triggered an unusual pattern. The system needs to inspect one final anomaly.";return}
- show(2);let q=questions[i];document.getElementById('step').textContent="0"+(i+2)+" / CALIBRATION";document.getElementById('question').textContent=q.q;document.getElementById('sub').textContent=q.s;document.getElementById('bar').style.width=(i/3*100)+"%";
- let c=document.getElementById('choices');c.innerHTML="";q.a.forEach((a,j)=>{let b=document.createElement('button');b.className='choice';b.textContent="0"+(j+1)+"  /  "+a;b.onclick=()=>{answers[i]=j;showQuestion(i+1)};c.appendChild(b)});
+const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const quotes=["A fresh page, a gentle beginning.","A little more warmth in the world.","Make room for new beginnings.","Let the good things grow.","Chase the light.","Find beauty in the in-between.","A chapter full of possibility.","Collect moments, not perfection.","A season of becoming.","Notice how far you've come.","Keep the quiet little joys.","Every ending holds a beginning."];
+const deco=["✧","❀","❧","✿","☼","☂","✧","❋","❧","❦","☾","✶"];
+let current=0, db=loadDB();
+function loadDB(){try{return JSON.parse(localStorage.getItem("dear2027")||"{}")}catch(e){return {}}}
+function save(){try{localStorage.setItem("dear2027",JSON.stringify(db));document.getElementById("saveNote").textContent="Saved on this device · just now"}catch(e){document.getElementById("saveNote").textContent="Storage is full. Export a backup and remove some large photos."}}
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);if(id==="months")renderMonths()}
+function renderMonths(){document.getElementById("monthGrid").innerHTML=months.map((m,i)=>`<button class="month-card palette-${i}" onclick="openMonth(${i})"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="dot">${deco[i]}</span><strong>${m}</strong><small>${(db[i]?.text||"").trim()?"YOUR WORDS ARE HERE":(db[i]?.photos?.length||0)+" PHOTOGRAPHS"}</small></button>`).join("")}
+function openMonth(i){current=i;showScreen("spread");renderSpread()}
+function monthData(){if(!db[current])db[current]={text:"",photos:[],layout:"polaroid"};return db[current]}
+function renderSpread(){
+ const d=monthData(),m=months[current],n=String(current+1).padStart(2,"0");
+ document.getElementById("spreadTitle").textContent=m;document.getElementById("leftMonth").textContent=m;
+ document.getElementById("monthKicker").textContent="CHAPTER "+n+" · 2027";
+ document.getElementById("monthQuote").textContent=quotes[current];
+ document.getElementById("decoLeft").textContent=deco[current];document.getElementById("decoRight").textContent=deco[(current+3)%12];
+ document.getElementById("leftNumber").textContent=n+" · 01";document.getElementById("rightNumber").textContent=n+" · 02";
+ document.getElementById("leftPage").className="page left palette-"+current;document.getElementById("rightPage").className="page right palette-"+current;
+ const entry=document.getElementById("journalEntry");entry.value=d.text||"";
+ document.getElementById("layoutSelect").value=d.layout||"polaroid";renderPhotos();
+ document.getElementById("prevBtn").disabled=current===0;document.getElementById("nextBtn").textContent=current===11?"YEAR REVIEW →":"NEXT MONTH →";
 }
-function reveal(){show(4);document.getElementById('screen4').classList.add('glitch')}
-function again(){answers=[];document.getElementById('nickname').value="";show(0)}
+document.getElementById("journalEntry").addEventListener("input",e=>{monthData().text=e.target.value;save()});
+document.getElementById("closingText").value=db.closing||"";
+document.getElementById("closingText").addEventListener("input",e=>{db.closing=e.target.value;save()});
+function moveMonth(dir){if(current===11&&dir===1){showScreen("closing");return}current=Math.max(0,Math.min(11,current+dir));renderSpread()}
+function changeLayout(v){monthData().layout=v;save();renderPhotos()}
+function addPhotos(event){
+ const files=[...event.target.files];if(!files.length)return;
+ let pending=files.length,done=0;
+ files.forEach(file=>{const reader=new FileReader();reader.onload=e=>{monthData().photos.push({src:e.target.result,caption:""});done++;if(done===pending){save();renderPhotos()}};reader.readAsDataURL(file)});
+ event.target.value="";
+}
+function removePhoto(i){monthData().photos.splice(i,1);save();renderPhotos()}
+function captionPhoto(i,v){monthData().photos[i].caption=v;save()}
+function renderPhotos(){
+ const d=monthData(),photos=d.photos||[],area=document.getElementById("photoArea");
+ document.getElementById("photoCount").textContent=photos.length?photos.length+" photograph"+(photos.length===1?"":"s")+" collected":"No photographs yet";
+ if(!photos.length){area.innerHTML='<div class="empty"><div class="camera">⌑</div><strong>Your memories go here.</strong><span>Add photographs from this month. Choose a layout to give them their own little home.</span></div>';return}
+ area.innerHTML='<div class="photo-grid '+(d.layout||"polaroid")+'">'+photos.map((p,i)=>`<div class="photo" style="--tilt:${d.layout==="scatter"?((i%3)-1)*2:0}deg"><img src="${p.src}" alt="Memory ${i+1}"><button class="remove" onclick="removePhoto(${i})" aria-label="Remove photo">×</button><input placeholder="A little caption..." value="${escapeAttr(p.caption||"")}" onchange="captionPhoto(${i},this.value)"></div>`).join("")+'</div>';
+}
+function escapeAttr(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function exportJournal(){
+ const payload={title:"Dear 2027",exportedAt:new Date().toISOString(),months:db,closing:db.closing||""};
+ const blob=new Blob([JSON.stringify(payload)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="Dear-2027-diary-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.getElementById("homeBtn").addEventListener("click",()=>showScreen("months"));
+renderMonths();
+if(!localStorage.getItem("dear2027_seen")){localStorage.setItem("dear2027_seen","1");}
 </script>
 </body></html>

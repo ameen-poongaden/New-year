@@ -1,13 +1,12 @@
-# UNKNOWN
+# Dear 2027
 
-A small offline Android mystery experience. It uses a local HTML/CSS/JavaScript interface inside an Android WebView. It does not request permissions, use the internet, or send answers anywhere.
+An elegant, offline-first digital diary with twelve decorated monthly chapters, a writing page and a flexible photo collage page for each month.
 
-## Build an APK with GitHub Actions
-1. Create a new GitHub repository.
-2. Upload the contents of this folder to the repository root.
-3. Open the **Actions** tab and enable workflows if GitHub asks.
-4. Run **Build UNKNOWN APK** (or push to `main`).
-5. Open the completed workflow run, scroll to **Artifacts**, and download `UNKNOWN-debug-apk`.
-6. Extract the ZIP to get `app-debug.apk`.
+## Build
+Push this project to GitHub. The included GitHub Actions workflow builds a debug APK on every push to `main`, or by manual workflow dispatch.
 
-This is a debug APK for testing, not a Play Store release.
+## Storage
+Entries and photo data are stored in the app's local WebView storage. Use **BACK UP** in a month to export a JSON backup. Keep backups somewhere safe. Clearing app data or uninstalling the app can erase local journal content.
+
+## Credits
+A small creation by Ameen.

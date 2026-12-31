@@ -1,15 +1,11 @@
-plugins {
-    id 'com.android.application'
-}
-
+plugins { id 'com.android.application' }
 android {
-    namespace 'com.unknown.system'
+    namespace 'com.dear2027.journal'
     compileSdk 35
-
     defaultConfig {
-        applicationId 'com.unknown.system'
+        applicationId 'com.dear2027.journal'
         minSdk 23
-        targetSdk 28
+        targetSdk 35
         versionCode 1
         versionName '1.0'
     }
