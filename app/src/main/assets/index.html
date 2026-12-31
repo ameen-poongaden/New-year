@@ -15,8 +15,8 @@ button,input,textarea{font:inherit}.stage{height:100dvh;display:flex;align-items
 .page.left{border-radius:7px 2px 2px 7px;background:linear-gradient(90deg,#d9c79f,#f2e8cf 12%,#f5eddc 100%);box-shadow:inset -13px 0 18px -18px #33220e}
 .page.right{border-radius:2px 7px 7px 2px;background:linear-gradient(270deg,#d9c79f,#f2e8cf 12%,#f5eddc 100%);box-shadow:inset 13px 0 18px -18px #33220e}
 .page:after{content:"";position:absolute;inset:10px;border:1px solid #b79a6240;pointer-events:none}
-.spread.turn{z-index:5;transform-origin:left center;animation:flip .78s cubic-bezier(.2,.72,.18,1) forwards}
-.spread.backturn{transform-origin:right center;animation:flipback .78s cubic-bezier(.2,.72,.18,1) forwards}
+.spread.turn{z-index:5;transform-origin:left center;animation:flip 1.65s cubic-bezier(.22,.68,.18,1) forwards}
+.spread.backturn{transform-origin:right center;animation:flipback 1.65s cubic-bezier(.22,.68,.18,1) forwards}
 @keyframes flip{0%{transform:rotateY(0);filter:brightness(1)}45%{filter:brightness(.78)}100%{transform:rotateY(-180deg);filter:brightness(1)}}
 @keyframes flipback{0%{transform:rotateY(0)}45%{filter:brightness(.8)}100%{transform:rotateY(180deg)}}
 .cover{position:absolute;inset:-5px;z-index:10;border-radius:9px;background:linear-gradient(115deg,#080909,#20201e 28%,#101111 58%,#050606);box-shadow:inset 0 0 0 2px #5a4728,inset 0 0 0 7px #171715,inset 0 0 0 8px #b18a43,0 18px 32px #000b;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .7s}
@@ -168,7 +168,7 @@ function turn(dir){
  const next=index+dir;if(next<0||next>=pages.length)return;
  const p=pages[next];if(p.kind==="month"&&monthState(p.month)!=="open"){index=next;render();clickSound();return}
  turning=true;clickSound();const old=$("spread"),clone=old.cloneNode(true);clone.id="turning";clone.classList.add(dir>0?"turn":"backturn");$("book").appendChild(clone);
- index=next;render();setTimeout(()=>{clone.remove();turning=false},800);
+ index=next;render();setTimeout(()=>{clone.remove();turning=false},1680);
 }
 function openBook(){if(opened)return;opened=true;clickSound();$("cover").classList.add("open");setTimeout(()=>$("cover").style.display="none",950);render()}
 $("cover").addEventListener("click",openBook);$("cover").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")openBook()});
